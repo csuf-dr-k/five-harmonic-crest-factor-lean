@@ -1,0 +1,17 @@
+{
+  "result": "proved",
+  "first_verified_at": "2026-12-22T22:14:02+00:00",
+  "source_sha256": "dbe86dd8a802114db750b640b8e5d1fb7c170111b2a5b98c9c5cfc2e3918aa49",
+  "declarations": [
+    {
+      "file": "Research/Claim/Main.lean",
+      "name": "CFM.Five.caseA",
+      "statement": "CFM.Five.caseA : ∃ q,\n  CFM.Five.Contact.InBox q ∧\n    CFM.Five.Contact.equations q = 0 ∧\n      (∀ (r : CFM.Five.Contact.Vec), CFM.Five.Contact.InBox r ∧ CFM.Five.Contact.equations r = 0 → r = q) ∧\n        CFM.Five.Feasible (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) (q 7) (q 13) ∧\n          CFM.Five.optimalPeak = q 13 / √10 ∧\n            CFM.Five.optimalCrestFactor = 2 * (q 13 / √10) ∧\n              (∃ a b c d e, CFM.Five.peak a b c d e = q 13 / √10) ∧\n                ∀ (a b c d e : ℝ),\n                  (∃ t ∈ Set.Icc 0 1, |CFM.Five.unitWave a b c d e t| = CFM.Five.peak a b c d e) ∧\n                    q 13 / √10 ≤ CFM.Five.peak a b c d e ∧\n                      (CFM.Five.peak a b c d e = q 13 / √10 ↔\n                          CFM.Five.Orbit q (Real.cos (b - 2 * a)) (Real.sin (b - 2 * a)) (Real.cos (c - 3 * a))\n                            (Real.sin (c - 3 * a)) (Real.cos (d - 4 * a)) (Real.sin (d - 4 * a)) (Real.cos (e - 5 * a))\n                            (Real.sin (e - 5 * a))) ∧\n                        CFM.Five.rms a b c d e = 1 / 2 ∧ CFM.Five.crestFactor a b c d e = 2 * CFM.Five.peak a b c d e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}
