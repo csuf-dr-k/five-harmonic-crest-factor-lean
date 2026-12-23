@@ -3,7 +3,7 @@
 from fractions import Fraction
 from math import ceil, floor
 
-from contact_bounds_pilot import CENTER, RADIUS, SCALE, Interval, secant_intervals
+from contact_bounds import CENTER, RADIUS, SCALE, Interval, secant_intervals
 
 
 def rational(value):

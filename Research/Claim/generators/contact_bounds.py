@@ -5,7 +5,7 @@ from functools import reduce
 from itertools import permutations
 from operator import mul
 
-from isolation_pilot import CENTER, RADIUS, SCALE
+from contraction_certificate import CENTER, RADIUS, SCALE
 from replay_phase_cover import CENTER as PHASE_CENTER, RADIUS as PHASE_RADIUS
 
 

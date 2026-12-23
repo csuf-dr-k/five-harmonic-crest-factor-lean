@@ -1,4 +1,4 @@
-# Adapted from the Apache-2.0 CFM Four pilot by Keaton Coletti and Pawel Kalczynski.
+# Adapted from the Apache-2.0 four-harmonic contraction generator by Keaton Coletti and Pawel Kalczynski.
 """Exact rational bounds for the centered contraction of the frozen contact system."""
 
 import argparse
@@ -53,7 +53,7 @@ def lean_matrix(matrix):
     ) + "]"
 
 
-def emit(linear, inverse, polys, pilot_row=None):
+def emit(linear, inverse, polys, sample_row=None):
     """Emit the exact centered coefficients and the Lean expansion proofs."""
     print("private noncomputable def center : Vec :=\n  " + lean_vector(map(lean_rat, CENTER)))
     print("private noncomputable def scale : Vec :=\n  " + lean_vector(map(lean_rat, SCALE)))
@@ -61,7 +61,7 @@ def emit(linear, inverse, polys, pilot_row=None):
     print("private def linear : Mat := " + lean_matrix(linear))
     print("private def inverse : Mat := " + lean_matrix(inverse))
     rows = []
-    indices = range(len(Y)) if pilot_row is None else (pilot_row,)
+    indices = range(len(Y)) if sample_row is None else (sample_row,)
     for i, poly in enumerate(polys):
         terms = []
         if i in indices:
@@ -81,7 +81,7 @@ private theorem expansion_{i} (x : Vec) :
     contactSlope, contactSlopeReciprocal, Q, Qr, R, Rr, D, U, V, waveNumerator,
     modeTerm, derivativeNumerator, derivativeMode, harmonic]
   ring""")
-    if pilot_row is None:
+    if sample_row is None:
         print("""
 private theorem expansion (x : Vec) :
     equations (point x) = matApply linear x + (fun i => eval x (remainder i)) := by
@@ -95,14 +95,14 @@ def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--emit", action="store_true")
-    mode.add_argument("--pilot-row", type=int, choices=range(len(Y)))
+    mode.add_argument("--sample-row", type=int, choices=range(len(Y)))
     args = parser.parse_args()
     polys = polynomials()
     linear = sp.Matrix([[p.coeff_monomial(y) for y in Y] for p in polys])
     inverse = linear.inv()
     assert inverse * linear == sp.eye(len(Y))
-    if args.emit or args.pilot_row is not None:
-        emit(linear, inverse, polys, args.pilot_row)
+    if args.emit or args.sample_row is not None:
+        emit(linear, inverse, polys, args.sample_row)
         return
     weights = sp.Matrix([
         sum(abs(c)*sum(m) for m, c in p.terms() if sum(m) >= 2)

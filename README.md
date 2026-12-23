@@ -2,7 +2,7 @@
 
 | Quantity | Exact value | Decimal approximation |
 | --- | --- | ---: |
-| Minimum absolute peak (Case A) | $m_\star/\sqrt{10}$ | 0.7410848407 |
+| Minimum absolute peak | $m_\star/\sqrt{10}$ | 0.7410848407 |
 | Minimum conventional crest factor | $2m_\star/\sqrt{10}$ | 1.4821696814 |
 | Unscaled contact height | $m_\star$ | 2.343516036 |
 | Mean square for every phase choice | $1/4$ | 0.25 |
@@ -31,7 +31,7 @@ The unscaled height $m_\star$ is the last coordinate of the unique root of the f
 
 All endpoints are exact rationals. Set $\theta_j=\phi_j-j\phi_1$ for $j=2,3,4,5$. The minimum is attained precisely when the relative cosine and sine pairs are $(\varepsilon c_{2\star},\varepsilon\eta s_{2\star})$, $(c_{3\star},\eta s_{3\star})$, $(\varepsilon c_{4\star},\varepsilon\eta s_{4\star})$, and $(c_{5\star},\eta s_{5\star})$, with $\varepsilon,\eta\in\{-1,1\}$ and the starred coordinates from that root.
 
-**Result:** proved. First final verification (UTC) `2026-12-22T22:14:02+00:00`.
+Proof first verified in Lean at `2026-12-22T22:14:02+00:00` (UTC). The original proof snapshot is tagged `proof-v1` at commit `d6b6ac5b339d0c9f09cf5da9113838ab58508c42`.
 
 ## Lean result
 
@@ -61,20 +61,24 @@ The exact source and dependency pins are listed in `SHA256SUMS` and `lake-manife
 ## Reproduce
 
 On Linux, install Git, Bash, Python 3 and [Elan](https://lean-lang.org/install/manual/).
-Use a fresh clone of this repository at the publication commit. Run `bash verify.sh`.
+Clone this repository, check out the commit you want to verify, and run `bash verify.sh` from the repository root.
 The verifier fetches the pinned dependencies and the official Mathlib cache,
 recreates any generated certificates, builds the required libraries, and compares
 the elaborated statements and transitive axioms with the recorded results.
-It writes the dependency, audit and clean-room reports under `verification-run/`.
+The dependency report, axiom audit, and `verification-receipt.json` are written under `verification-run/`.
 
 Allow at least 15 GiB for Lean, Mathlib and a fresh package checkout. The first run
 requires an internet connection for the pinned downloads.
 
-The pinned verification builds MathResearch and checks CFM.Five.caseA and its transitive axioms. The source contains the isolation, feasibility and local certificates. The checked cover modules and the public rational tree suffice for cover replay. Optional source regeneration is described in Research/Claim/REPLICATION.md.
+See the [optional certificate regeneration instructions](Research/Claim/REPLICATION.md).
 
 ## Citation and license
 
 Use `CITATION.cff` for attribution. See `LICENSE` for reuse terms.
+
+## Prior numerical results
+
+Ojarand, Min, and Annus reported a numerical crest-factor estimate for five equal-amplitude consecutive harmonics in Table 2. This repository gives the exact global minimum and a Lean-verified description of every minimizing phase vector. [Ojarand, Min, and Annus (2014), Table 2](https://doi.org/10.1088/0967-3334/35/6/1019).
 
 ## References
 

@@ -116,7 +116,7 @@ def main():
     parser.add_argument("tree", type=Path)
     parser.add_argument("--grid", type=int, default=192)
     parser.add_argument("--budget", type=int, default=48)
-    parser.add_argument("--pilot-leaves", type=int)
+    parser.add_argument("--sample-leaves", type=int)
     parser.add_argument("--module-dir", type=Path)
     args = parser.parse_args()
     g = args.grid
@@ -141,8 +141,8 @@ def main():
             tree = parse(iter(stream))
             assert tree.leaves == witnesses + local
             box, axis = unit, 0
-            if args.pilot_leaves is not None:
-                while tree.leaves > args.pilot_leaves:
+            if args.sample_leaves is not None:
+                while tree.leaves > args.sample_leaves:
                     low, high = split(box, axis)
                     if tree.low.leaves >= tree.high.leaves:
                         tree, box = tree.low, low
@@ -155,12 +155,12 @@ def main():
             else:
                 emit_module_tree(tree, times, flips, box, axis, args.budget,
                                  f"cover{i}", modules)
-                if args.pilot_leaves is None:
+                if args.sample_leaves is None:
                     flags = " ".join(flag(s == -1) for s in flips)
                     print(f"public theorem cover{i}_unit : Exterior {flags} unit := cover{i}\n")
-            if args.pilot_leaves is not None:
+            if args.sample_leaves is not None:
                 break
-        if args.pilot_leaves is None:
+        if args.sample_leaves is None:
             assert next(rows, None) is None
         print("end CFM.Five.PhaseCover")
     if args.module_dir is None:
