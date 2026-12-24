@@ -8,6 +8,9 @@
 | Mean square for every phase choice | $1/4$ | 0.25 |
 | RMS for every phase choice | $1/2$ | 0.5 |
 
+Case A uses the first five consecutive sine harmonics starting at the fundamental,
+with equal amplitudes and no DC term.
+
 For the first five consecutive sine harmonics, each with amplitude $1/\sqrt{10}$, the minimum of the maximum absolute signal over the closed unit period and all real phase quintuples is $m_\star/\sqrt{10}$. The mean square is $1/4$ and the RMS is $1/2$ for every phase choice, so the minimum conventional crest factor is $2m_\star/\sqrt{10}$. These quantities are dimensionless under this amplitude normalization.
 
 The unscaled height $m_\star$ is the last coordinate of the unique root of the following fourteen equations in the stated open box. Use $(D,U,V)=(1+z^2,1-z^2,2z)$ and, for the third contact, $(1+w^2,w^2-1,2w)$. Starting with $(C_0,S_0)=(1,0)$, set $(C_j,S_j)=(UC_{j-1}-VS_{j-1},VC_{j-1}+US_{j-1})$. With $(c_1,s_1)=(1,0)$, set $Q=\sum_{j=1}^5(c_j S_j+s_j C_j)D^{5-j}$ and $R=\sum_{j=1}^5 j(c_j C_j-s_j S_j)D^{5-j}$. The equations are the four circles $c_j^2+s_j^2=1$ for $j=2,3,4,5$, the five $R=0$ equations at the respective contacts, and the five signed heights $Q/D^5=(m,m,-m,m,-m)$ at $(z_1,z_2,w_3,z_4,z_5)$ in the respective charts.
@@ -65,6 +68,8 @@ Clone this repository, check out the commit you want to verify, and run `bash ve
 The verifier fetches the pinned dependencies and the official Mathlib cache,
 recreates any generated certificates, builds the required libraries, and compares
 the elaborated statements and transitive axioms with the recorded results.
+Lake builds the `MathResearch` library as part of verification.
+The main declaration is in `Research/Claim/Main.lean`.
 The dependency report, axiom audit, and `verification-receipt.json` are written under `verification-run/`.
 
 Allow at least 15 GiB for Lean, Mathlib and a fresh package checkout. The first run
@@ -75,6 +80,8 @@ See the [optional certificate regeneration instructions](Research/Claim/REPLICAT
 ## Citation and license
 
 Use `CITATION.cff` for attribution. See `LICENSE` for reuse terms.
+
+The source credits lemmas adapted from the [two-harmonic Lean proof](https://github.com/csuf-dr-k/two-harmonic-crest-factor-lean/blob/c08c67e5033821650e32a1687db20511fa218a65/Research/Claim/Main.lean) by Keaton Coletti and Pawel Kalczynski (Apache-2.0).
 
 ## Prior numerical results
 
